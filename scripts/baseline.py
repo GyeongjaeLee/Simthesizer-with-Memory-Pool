@@ -124,6 +124,8 @@ def main():
     from vllm.engine.arg_utils import AsyncEngineArgs
     from vllm.v1.engine.async_llm import AsyncLLM
 
+import utils.transport
+import utils.session
     engine = AsyncLLM.from_engine_args(AsyncEngineArgs(**config))
     try:
         results, seconds = asyncio.run(replay(engine, requests))
